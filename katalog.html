@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lihat pilihan produk minuman tebu Tebu Segar.">
+
+    <title>Katalog | Tebu Segar</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind = {
+            config: {
+                corePlugins: {
+                    preflight: false
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+    <div class="container">
+        <header class="site-header">
+            <a href="index.html" class="brand">
+                <span class="brand-icon">T</span>
+                <span>Tebu<span class="brand-light">Segar</span></span>
+            </a>
+
+            <p class="header-description">
+                Temukan kesegaran dalam setiap pilihan.
+            </p>
+
+            <span class="badge">Our Products</span>
+        </header>
+
+        <nav class="navbar" aria-label="Navigasi utama">
+            <div class="nav-brand">TEBU SEGAR</div>
+            <div class="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="katalog.html" class="active" aria-current="page">Katalog</a>
+            </div>
+        </nav>
+
+        <main id="main-content">
+            <section class="catalog-intro">
+                <span class="eyebrow">PILIHAN UNTUKMU</span>
+                <h1>Produk Unggulan</h1>
+                <p>
+                    Nikmati kesegaran minuman tebu kami dalam berbagai pilihan
+                    ukuran dan kondisi. Setiap gelas diproses dari tebu alami
+                    untuk menemani hari-harimu.
+                </p>
+            </section>
+
+            <section class="product-section">
+                <div class="product-grid">
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="images/es_tebu_kecil_dingin.jpeg"
+                                 alt="Es Tebu Kecil dalam keadaan dingin">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">UKURAN KECIL</span>
+                            <h3>Es Tebu Kecil</h3>
+                            <p>Disajikan dingin dan menyegarkan.</p>
+                            <div class="product-bottom">
+                                <strong>Rp2.000</strong>
+                                <span class="product-tag">Dingin</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="images/es_tebu_kecil_biasa.jpeg"
+                                 alt="Es Tebu Kecil dalam keadaan biasa">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">UKURAN KECIL</span>
+                            <h3>Es Tebu Kecil</h3>
+                            <p>Kesegaran tebu dalam sajian biasa.</p>
+                            <div class="product-bottom">
+                                <strong>Rp2.000</strong>
+                                <span class="product-tag">Biasa</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="images/es_tebu_sedang_dingin.jpeg"
+                                 alt="Es Tebu Sedang dalam keadaan dingin">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">UKURAN SEDANG</span>
+                            <h3>Es Tebu Sedang</h3>
+                            <p>Pilihan pas untuk menemani aktivitas.</p>
+                            <div class="product-bottom">
+                                <strong>Rp5.000</strong>
+                                <span class="product-tag">Dingin</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="images/es_tebu_sedang_biasa.jpeg"
+                                 alt="Es Tebu Sedang dalam keadaan biasa">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">UKURAN SEDANG</span>
+                            <h3>Es Tebu Sedang</h3>
+                            <p>Rasa manis alami dalam sajian biasa.</p>
+                            <div class="product-bottom">
+                                <strong>Rp5.000</strong>
+                                <span class="product-tag">Biasa</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="images/es_tebu_besar_biasa.jpeg"
+                                 alt="Es Tebu ukuran besar dalam keadaan biasa">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">UKURAN BESAR</span>
+                            <h3>Es Tebu Besar</h3>
+                            <p>Lebih banyak kesegaran dalam satu gelas.</p>
+                            <div class="product-bottom">
+                                <strong>Rp10.000</strong>
+                                <span class="product-tag">Biasa</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="information-section">
+                <div class="section-heading">
+                    <span class="eyebrow">INFORMASI</span>
+                    <h2>Informasi Produk</h2>
+                    <p>Detail pilihan produk yang tersedia di Tebu Segar.</p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <caption>Daftar Produk Tebu Segar</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Produk</th>
+                                <th scope="col">Ukuran</th>
+                                <th scope="col">Kondisi</th>
+                                <th scope="col">Harga</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Es Tebu Kecil</td>
+                                <td>Kecil</td>
+                                <td>Dingin</td>
+                                <td>Rp2.000</td>
+                            </tr>
+                            <tr>
+                                <td>Es Tebu Kecil</td>
+                                <td>Kecil</td>
+                                <td>Biasa</td>
+                                <td>Rp2.000</td>
+                            </tr>
+                            <tr>
+                                <td>Es Tebu Sedang</td>
+                                <td>Sedang</td>
+                                <td>Dingin</td>
+                                <td>Rp5.000</td>
+                            </tr>
+                            <tr>
+                                <td>Es Tebu Sedang</td>
+                                <td>Sedang</td>
+                                <td>Biasa</td>
+                                <td>Rp5.000</td>
+                            </tr>
+                            <tr>
+                                <td>Es Tebu Besar</td>
+                                <td>Besar</td>
+                                <td>Biasa</td>
+                                <td>Rp10.000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="extra-grid">
+                <article class="info-card">
+                    <span class="eyebrow">WAKTU OPERASIONAL</span>
+                    <h2>Jam Buka</h2>
+                    <div class="opening-hours">
+                        <span>Setiap Hari</span>
+                        <strong>09.30 – 16.30</strong>
+                    </div>
+                    <p>Kami siap menemani waktu santaimu dengan minuman segar.</p>
+                </article>
+
+                <article class="info-card price-card">
+                    <span class="eyebrow">DAFTAR HARGA</span>
+                    <h2>Pilihan Ukuran</h2>
+                    <ul class="price-list">
+                        <li><span>Es Tebu Kecil</span><strong>Rp2.000</strong></li>
+                        <li><span>Es Tebu Sedang</span><strong>Rp5.000</strong></li>
+                        <li><span>Es Tebu Besar</span><strong>Rp10.000</strong></li>
+                    </ul>
+                </article>
+            </section>
+
+            <section class="contact-section">
+                <div class="contact-heading">
+                    <span class="eyebrow">ADA PERTANYAAN?</span>
+                    <h2>Hubungi Kami</h2>
+                    <p>
+                        Punya pertanyaan atau pesan untuk Tebu Segar?
+                        Silakan isi formulir berikut.
+                    </p>
+                </div>
+
+                <form id="contactForm" class="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="nama">Nama</label>
+                        <input type="text" id="nama" name="nama"
+                               placeholder="Masukkan nama Anda"
+                               required aria-describedby="namaError">
+                        <span id="namaError" class="error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email"
+                               placeholder="nama@email.com"
+                               required aria-describedby="emailError">
+                        <span id="emailError" class="error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pesan">Pesan</label>
+                        <textarea id="pesan" name="pesan"
+                                  placeholder="Tulis pesan Anda di sini..."
+                                  minlength="10" required
+                                  aria-describedby="pesanError"></textarea>
+                        <span id="pesanError" class="error"></span>
+                    </div>
+
+                    <button type="submit" class="button button-primary">
+                        Kirim Pesan →
+                    </button>
+
+                    <p id="formSuccess" class="success-message" role="status"></p>
+                </form>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <a href="index.html" class="footer-brand">Tebu Segar</a>
+            <p>Minuman tebu segar dan alami.</p>
+            <p class="copyright">&copy; 2026 Tebu Segar. Seluruh hak cipta dilindungi.</p>
+        </footer>
+    </div>
+
+    <script>
+        const form = document.getElementById("contactForm");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const nama = document.getElementById("nama");
+            const email = document.getElementById("email");
+            const pesan = document.getElementById("pesan");
+
+            const namaError = document.getElementById("namaError");
+            const emailError = document.getElementById("emailError");
+            const pesanError = document.getElementById("pesanError");
+            const formSuccess = document.getElementById("formSuccess");
+
+            namaError.textContent = "";
+            emailError.textContent = "";
+            pesanError.textContent = "";
+            formSuccess.textContent = "";
+
+            let valid = true;
+
+            if (nama.value.trim() === "") {
+                namaError.textContent = "Nama wajib diisi.";
+                valid = false;
+            }
+
+            if (email.value.trim() === "") {
+                emailError.textContent = "Email wajib diisi.";
+                valid = false;
+            } else if (!email.validity.valid) {
+                emailError.textContent = "Masukkan alamat email yang valid.";
+                valid = false;
+            }
+
+            if (pesan.value.trim() === "") {
+                pesanError.textContent = "Pesan wajib diisi.";
+                valid = false;
+            } else if (pesan.value.trim().length < 10) {
+                pesanError.textContent = "Pesan minimal terdiri dari 10 karakter.";
+                valid = false;
+            }
+
+            if (valid) {
+                formSuccess.textContent = "Pesan berhasil dikirim.";
+                form.reset();
+            }
+        });
+    </script>
+</body>
+</html>
