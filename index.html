@@ -1,155 +1,179 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Tebu Segar menyediakan minuman sari tebu alami yang segar dan terjangkau.">
-
-    <title>Beranda | Tebu Segar</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind = {
-            config: {
-                corePlugins: {
-                    preflight: false
-                }
-            }
-        }
-    </script>
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda | Tebu Segar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { corePlugins: { preflight: false } };
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-
 <body>
-    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
-    <div class="container">
-        <header class="site-header">
-            <a href="index.html" class="brand">
-                <span class="brand-icon">T</span>
-                <span>Tebu<span class="brand-light">Segar</span></span>
-            </a>
+<header class="site-header">
+  <div class="container navbar">
+    <a href="index.html" class="brand">Tebu<span>Segar.</span></a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Beranda</a>
+      <a href="katalog.html">Katalog</a>
+      <a href="tentang.html">Tentang</a>
+      <a href="kontak.html">Kontak</a>
+    </nav>
+  </div>
+</header>
 
-            <p class="header-description">
-                Kesegaran alami dari setiap tegukan.
-            </p>
+<main>
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="eyebrow">SEGAR ALAMI SETIAP HARI</span>
+        <h1>Kesegaran Alami dalam Setiap Tegukan.</h1>
+        <p>
+          Nikmati kesegaran minuman sari tebu yang dibuat dari tebu pilihan.
+          Sederhana, menyegarkan, dan cocok menemani aktivitas harianmu.
+        </p>
+        <div class="hero-actions">
+          <a href="katalog.html" class="btn btn-primary">Lihat Katalog</a>
+          <a href="tentang.html" class="btn btn-outline">Kenali Kami</a>
+        </div>
+      </div>
 
-            <span class="badge">Fresh & Natural</span>
-        </header>
-
-        <nav class="navbar" aria-label="Navigasi utama">
-            <div class="nav-brand">TEBU SEGAR</div>
-            <div class="nav-links">
-                <a href="index.html" class="active" aria-current="page">Beranda</a>
-                <a href="katalog.html">Katalog</a>
-            </div>
-        </nav>
-
-        <main id="main-content">
-            <section class="hero">
-                <div class="hero-content">
-                    <span class="eyebrow">MINUMAN ALAMI • DIBUAT SEGAR</span>
-
-                    <h1>Segarnya Alami,<br>
-                        Nikmatnya Setiap Hari.</h1>
-
-                    <p>
-                        Nikmati sari tebu alami dengan rasa manis khas,
-                        kesegaran yang menyenangkan, dan harga yang bersahabat.
-                    </p>
-
-                    <div class="hero-actions">
-                        <a href="katalog.html" class="button button-primary">
-                            Lihat Katalog
-                        </a>
-                        <a href="#tentang" class="button button-outline">
-                            Tentang Kami
-                        </a>
-                    </div>
-                </div>
-
-                <div class="hero-decoration">
-                    <div class="hero-circle">
-                        <span>100%</span>
-                        <strong>Kesegaran<br>Alami</strong>
-                    </div>
-                    <div class="hero-leaf">🌿</div>
-                </div>
-            </section>
-
-            <section class="intro-section">
-                <div class="section-heading">
-                    <span class="eyebrow">KENAPA TEBU SEGAR?</span>
-                    <h2>Kesegaran yang Lebih Sederhana</h2>
-                    <p>
-                        Minuman sederhana dengan bahan alami yang cocok
-                        menemani aktivitas sehari-hari.
-                    </p>
-                </div>
-
-                <div class="feature-grid">
-                    <article class="feature-card">
-                        <div class="feature-icon">🌱</div>
-                        <h3>Tebu Alami</h3>
-                        <p>Menggunakan bahan dasar tebu untuk menghadirkan rasa manis yang khas.</p>
-                    </article>
-
-                    <article class="feature-card">
-                        <div class="feature-icon">❄️</div>
-                        <h3>Disajikan Segar</h3>
-                        <p>Tersedia pilihan minuman dingin maupun biasa sesuai selera.</p>
-                    </article>
-
-                    <article class="feature-card">
-                        <div class="feature-icon">♡</div>
-                        <h3>Harga Bersahabat</h3>
-                        <p>Pilihan minuman segar dengan harga yang terjangkau.</p>
-                    </article>
-                </div>
-            </section>
-
-            <section class="about-section" id="tentang">
-                <div class="about-label">TENTANG TEBU SEGAR</div>
-
-                <div class="about-content">
-                    <h2>Berawal dari Kesederhanaan</h2>
-
-                    <p>
-                        Tebu Segar adalah usaha minuman yang menyajikan sari tebu
-                        alami dengan rasa manis, segar, dan nikmat. Tebu diproses
-                        langsung untuk menghasilkan minuman yang cocok dinikmati
-                        kapan saja, terutama saat cuaca panas.
-                    </p>
-
-                    <p>
-                        Kami mengutamakan kesegaran, kebersihan, dan kualitas
-                        bahan dalam setiap sajian. Dengan harga yang terjangkau
-                        dan rasa yang menyegarkan, Tebu Segar hadir sebagai
-                        pilihan minuman sederhana yang bisa dinikmati oleh
-                        semua kalangan.
-                    </p>
-
-                    <p class="about-quote">
-                        "Segar dari tebunya, nikmat setiap teguknya!"
-                    </p>
-
-                    <a href="katalog.html" class="text-link">
-                        Temukan pilihan produk kami →
-                    </a>
-                </div>
-            </section>
-        </main>
-
-        <footer class="site-footer">
-            <a href="index.html" class="footer-brand">Tebu Segar</a>
-            <p>Minuman tebu segar dan alami.</p>
-            <p class="copyright">&copy; 2026 Tebu Segar. Seluruh hak cipta dilindungi.</p>
-        </footer>
+      <div class="hero-image">
+        <img src="images/es_tebu_sedang_dingin.jpeg" alt="Es tebu segar">
+        <div class="image-caption">
+          <strong>Fresh & Natural</strong>
+          <span>Kesegaran dari sari tebu pilihan</span>
+        </div>
+      </div>
     </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">KENAPA TEBU SEGAR?</span>
+        <h2>Kesegaran yang Sederhana</h2>
+        <p>Menikmati minuman segar tidak harus rumit.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">✦</div>
+          <h3>Bahan Pilihan</h3>
+          <p>Menggunakan tebu pilihan untuk menghasilkan sari tebu yang segar.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">❋</div>
+          <h3>Disajikan Segar</h3>
+          <p>Minuman disiapkan agar dapat dinikmati dalam keadaan menyegarkan.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">♡</div>
+          <h3>Harga Terjangkau</h3>
+          <p>Pilihan ukuran dan harga yang ramah untuk berbagai kalangan.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">PILIHAN FAVORIT</span>
+        <h2>Temukan Kesukaanmu</h2>
+        <p>Berbagai pilihan ukuran minuman sari tebu tersedia untukmu.</p>
+      </div>
+
+      <div class="product-grid home-products">
+        <article class="product-card">
+          <img src="images/es_tebu_kecil_dingin.jpeg" alt="Es tebu kecil dingin">
+          <div class="product-info">
+            <span class="product-tag">Praktis</span>
+            <h3>Es Tebu Kecil Dingin</h3>
+            <p class="product-price">Rp2.000</p>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img src="images/es_tebu_sedang_dingin.jpeg" alt="Es tebu sedang dingin">
+          <div class="product-info">
+            <span class="product-tag">Favorit</span>
+            <h3>Es Tebu Sedang Dingin</h3>
+            <p class="product-price">Rp5.000</p>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img src="images/es_tebu_besar_biasa.jpeg" alt="Es tebu besar biasa">
+          <div class="product-info">
+            <span class="product-tag">Ukuran Besar</span>
+            <h3>Es Tebu Besar Biasa</h3>
+            <p class="product-price">Rp10.000</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="center-action">
+        <a href="katalog.html" class="btn btn-primary">Lihat Semua Produk</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container story-preview">
+      <div>
+        <span class="eyebrow">TENTANG KAMI</span>
+        <h2>Kesegaran yang Berawal dari Alam</h2>
+        <p>
+          Tebu Segar hadir sebagai pilihan minuman sederhana dengan
+          mengutamakan kesegaran sari tebu dan harga yang terjangkau.
+        </p>
+        <a href="tentang.html" class="text-link">Selengkapnya tentang kami →</a>
+      </div>
+      <div class="story-box">
+        <span class="story-mark">TS</span>
+        <h3>Tebu Segar</h3>
+        <p>Segar alami, nikmat setiap hari.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container cta-content">
+      <h2>Sudah Siap Menikmati Kesegaran?</h2>
+      <p>Temukan pilihan minuman Tebu Segar yang sesuai dengan seleramu.</p>
+      <a href="katalog.html" class="btn btn-light">Jelajahi Katalog</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="index.html" class="brand footer-brand">Tebu<span>Segar.</span></a>
+      <p>Kesegaran alami dalam setiap tegukan.</p>
+    </div>
+    <div>
+      <h3>Navigasi</h3>
+      <a href="index.html">Beranda</a>
+      <a href="katalog.html">Katalog</a>
+      <a href="tentang.html">Tentang</a>
+      <a href="kontak.html">Kontak</a>
+    </div>
+    <div>
+      <h3>Informasi</h3>
+      <p>Minuman sari tebu segar dengan pilihan ukuran dan harga terjangkau.</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">© 2026 Tebu Segar. Semua hak dilindungi.</div>
+</footer>
+
 </body>
 </html>
