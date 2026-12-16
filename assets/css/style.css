@@ -1038,3 +1038,53 @@ p {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* =====================================
+   MINI CHALLENGE - DARK MODE DASHBOARD
+===================================== */
+
+body.dark-mode {
+    color-scheme: dark;
+    background: #111827 !important;
+    color: #e5e7eb;
+}
+
+body.dark-mode main {
+    background: #111827 !important;
+}
+
+body.dark-mode aside {
+    background: #052e16 !important;
+}
+
+body.dark-mode section.bg-white {
+    background: #1f2937 !important;
+    border-color: #374151 !important;
+}
+
+body.dark-mode h2,
+body.dark-mode section h3 {
+    color: #f9fafb !important;
+}
+
+body.dark-mode p.text-gray-500,
+body.dark-mode p.text-gray-400 {
+    color: #d1d5db !important;
+}
+
+body.dark-mode footer {
+    color: #9ca3af !important;
+}
+
+body.dark-mode #themeToggle {
+    background: #f3f4f6;
+    color: #111827;
+}
+
+body.dark-mode #themeToggle:hover {
+    background: #d1d5db;
+}
+body.dark-mode section > div.bg-white {
+    background: #1f2937 !important;
+    border-color: #374151 !important;
+}
