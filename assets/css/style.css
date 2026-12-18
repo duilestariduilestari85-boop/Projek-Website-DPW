@@ -1088,3 +1088,43 @@ body.dark-mode section > div.bg-white {
     background: #1f2937 !important;
     border-color: #374151 !important;
 }
+
+.faq-list {
+  max-width: 800px;
+  margin: 40px auto 0;
+}
+
+.faq-item {
+  border-bottom: 1px solid #dce5dd;
+  margin-bottom: 12px;
+}
+
+.accordion-toggle {
+  width: 100%;
+  padding: 20px;
+  background: #f8faf8;
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+  color: #244b35;
+  cursor: pointer;
+}
+
+.accordion-toggle span {
+  font-size: 22px;
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 20px 18px;
+  color: #64756a;
+  line-height: 1.7;
+}
+
+.faq-item.active .faq-answer {
+  display: block !important;
+}
