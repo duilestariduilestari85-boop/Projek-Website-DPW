@@ -14,12 +14,21 @@
 <header class="site-header">
   <div class="container navbar">
     <a href="index.html" class="brand">Tebu<span>Segar.</span></a>
-    <nav class="nav-links">
+
+    <button type="button" id="menuToggle" class="menu-toggle" aria-label="Buka menu">
+      ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks">
       <a href="index.html">Beranda</a>
       <a href="katalog.html">Katalog</a>
       <a href="tentang.html">Tentang</a>
       <a href="kontak.html">Kontak</a>
     </nav>
+
+    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Ganti tema">
+      🌙
+    </button>
   </div>
 </header>
 
@@ -38,9 +47,18 @@
   </section>
 
   <section class="section">
+    <div class="container">
+        <div class="product-tabs">
+            <button class="tab-button active" data-tab="semua">Semua</button>
+            <button class="tab-button" data-tab="kecil">Kecil</button>
+            <button class="tab-button" data-tab="sedang">Sedang</button>
+            <button class="tab-button" data-tab="besar">Besar</button>
+        </div>
+    </div>
+
     <div class="container detail-list">
 
-      <article class="detail-card" id="kecil-dingin">
+        <article class="detail-card" id="besar-biasa" data-category="besar">
         <img src="images/es_tebu_kecil_dingin.jpeg" alt="Es tebu kecil dingin">
         <div class="detail-content">
           <span class="product-tag">Praktis</span>
@@ -57,7 +75,7 @@
         </div>
       </article>
 
-      <article class="detail-card" id="kecil-biasa">
+      <article class="detail-card" id="kecil-biasa" data-category="kecil">
         <img src="images/es_tebu_kecil_biasa.jpeg" alt="Es tebu kecil biasa">
         <div class="detail-content">
           <span class="product-tag">Pilihan Hemat</span>
@@ -74,7 +92,7 @@
         </div>
       </article>
 
-      <article class="detail-card" id="sedang-dingin">
+      <article class="detail-card" id="sedang-dingin" data-category="sedang">
         <img src="images/es_tebu_sedang_dingin.jpeg" alt="Es tebu sedang dingin">
         <div class="detail-content">
           <span class="product-tag">Favorit</span>
@@ -91,7 +109,7 @@
         </div>
       </article>
 
-      <article class="detail-card" id="sedang-biasa">
+      <article class="detail-card" id="sedang-biasa" data-category="sedang">
         <img src="images/es_tebu_sedang_biasa.jpeg" alt="Es tebu sedang biasa">
         <div class="detail-content">
           <span class="product-tag">Tersedia</span>
@@ -108,7 +126,7 @@
         </div>
       </article>
 
-      <article class="detail-card" id="besar-biasa">
+      <article class="detail-card" id="besar-biasa" data-category="besar">
         <img src="images/es_tebu_besar_biasa.jpeg" alt="Es tebu besar biasa">
         <div class="detail-content">
           <span class="product-tag">Ukuran Besar</span>

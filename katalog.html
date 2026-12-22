@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -14,12 +15,21 @@
 <header class="site-header">
   <div class="container navbar">
     <a href="index.html" class="brand">Tebu<span>Segar.</span></a>
-    <nav class="nav-links">
+
+    <button type="button" id="menuToggle" class="menu-toggle" aria-label="Buka menu">
+      ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks">
       <a href="index.html">Beranda</a>
       <a href="katalog.html" class="active">Katalog</a>
       <a href="tentang.html">Tentang</a>
       <a href="kontak.html">Kontak</a>
     </nav>
+
+    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Ganti tema">
+      🌙
+    </button>
   </div>
 </header>
 
@@ -34,6 +44,18 @@
 
   <section class="section">
     <div class="container">
+
+      <!-- Live Search Produk -->
+      <div class="catalog-search">
+        <input
+          type="search"
+          id="productSearch"
+          placeholder="Cari produk..."
+          aria-label="Cari produk"
+        >
+      </div>
+
+      <!-- Daftar Produk -->
       <div class="product-grid">
 
         <article class="product-card">
@@ -102,6 +124,11 @@
         </article>
 
       </div>
+
+      <p id="noProduct" class="no-product" hidden>
+        Produk tidak ditemukan.
+      </p>
+
     </div>
   </section>
 
@@ -161,3 +188,4 @@
 
 </body>
 </html>
+```

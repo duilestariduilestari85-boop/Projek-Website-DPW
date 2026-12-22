@@ -915,32 +915,35 @@ p {
 /* RESPONSIVE HP */
 
 @media (max-width: 640px) {
-  .container {
-    width: min(100% - 32px, 500px);
-  }
+    .navbar {
+        min-height: 65px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
 
-  .section {
-    padding: 58px 0;
-  }
-
-  .navbar {
-    min-height: auto;
-    flex-direction: column;
-    gap: 12px;
-    padding-top: 15px;
-    padding-bottom: 13px;
-  }
+    .menu-toggle {
+    display: block;
+    margin-left: auto;
+}
 
   .brand {
     font-size: 23px;
   }
 
   .nav-links {
+    display: none;
     width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px 22px;
-  }
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.nav-links.active {
+    display: flex;
+}
 
   .nav-links a {
     font-size: 12px;
@@ -1127,4 +1130,143 @@ body.dark-mode section > div.bg-white {
 
 .faq-item.active .faq-answer {
   display: block !important;
+}
+
+/* Live Search Produk */
+.catalog-search {
+    margin-bottom: 30px;
+}
+
+.catalog-search input {
+    width: 100%;
+    max-width: 450px;
+    padding: 14px 18px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.3s;
+}
+
+.catalog-search input:focus {
+    border-color: #2E8B57;
+    box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.12);
+}
+
+.no-product {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+    font-size: 16px;
+}
+
+/* Dark Mode Toggle */
+.theme-toggle {
+    border: 1px solid #2E8B57;
+    background: transparent;
+    color: inherit;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.theme-toggle:hover {
+    background: #2E8B57;
+    transform: rotate(15deg);
+}
+
+/* Dark Mode Halaman Publik */
+body.dark-mode {
+    background-color: #17221b;
+    color: #f1f5f2;
+}
+
+body.dark-mode .site-header {
+    background-color: #1e3025;
+    border-color: #344c3b;
+}
+
+body.dark-mode .nav-links a {
+    color: #e5eee7;
+}
+
+body.dark-mode .page-banner {
+    background-color: #24382b;
+    color: #ffffff;
+}
+
+body.dark-mode .section {
+    background-color: #17221b;
+}
+
+body.dark-mode .section-soft {
+    background-color: #1e3025;
+}
+
+body.dark-mode .product-card,
+body.dark-mode .hours-card {
+    background-color: #263a2d;
+    color: #f1f5f2;
+}
+
+body.dark-mode .product-info p,
+body.dark-mode .section-heading p {
+    color: #c5d3c8;
+}
+
+body.dark-mode .price-table th,
+body.dark-mode .price-table td {
+    border-color: #405546;
+    color: #f1f5f2;
+}
+
+body.dark-mode .cta-section {
+    background-color: #24382b;
+}
+
+body.dark-mode .site-footer {
+    background-color: #101a13;
+    color: #e5eee7;
+}
+
+body.dark-mode .site-footer a {
+    color: #e5eee7;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background-color: #263a2d;
+    color: #ffffff;
+    border-color: #526b59;
+}
+/* Tabs Detail Produk */
+.product-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.tab-button {
+    padding: 10px 22px;
+    border: 1px solid #2E8B57;
+    border-radius: 8px;
+    background: transparent;
+    color: #2E8B57;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.tab-button.active {
+    background: #2E8B57;
+    color: white;
 }
