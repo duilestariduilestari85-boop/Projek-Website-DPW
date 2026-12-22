@@ -1270,3 +1270,10 @@ body.dark-mode select {
     background: #2E8B57;
     color: white;
 }
+/* Jumlah Hasil Pencarian */
+.result-count {
+    font-size: 14px;
+    color: #2E8B57;
+    font-weight: 600;
+    margin: 12px 0 20px;
+}

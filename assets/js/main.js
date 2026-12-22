@@ -1,13 +1,13 @@
 console.log("JavaScript berhasil terhubung!");
 
-// Fungsi untuk membuka dan menutup elemen
+// Function reusable
 function toggleElement(element, className) {
     if (element) {
         element.classList.toggle(className);
     }
 }
 
-// Modal Konfirmasi Hapus
+// 1. Modal Konfirmasi Hapus Produk
 const hapusModal = document.getElementById("hapusModal");
 const batalHapus = document.getElementById("batalHapus");
 const konfirmasiHapus = document.getElementById("konfirmasiHapus");
@@ -32,13 +32,14 @@ if (batalHapus && hapusModal) {
 
 if (konfirmasiHapus && hapusModal) {
     konfirmasiHapus.addEventListener("click", function() {
+        alert("Konfirmasi penghapusan berhasil!");
+
         hapusModal.classList.add("hidden");
         hapusModal.classList.remove("flex");
-        alert("Konfirmasi penghapusan berhasil!");
     });
 }
 
-// Accordion FAQ Eksklusif
+// 2. Accordion FAQ Eksklusif
 const faqItems = document.querySelectorAll(".faq-item");
 
 faqItems.forEach(function(item) {
@@ -53,39 +54,53 @@ faqItems.forEach(function(item) {
     });
 });
 
-// Live Search Produk
-const catalogSearchInput = document.getElementById("productSearch");
+// 3. Live Search dan Jumlah Hasil Produk
+const searchInput = document.getElementById("productSearch");
+const productCards = document.querySelectorAll(".product-card");
+const noProductMessage = document.getElementById("noProduct");
+const jumlahHasil = document.getElementById("jumlah-hasil");
 
-if (catalogSearchInput) {
-    const catalogProductCards = document.querySelectorAll(".product-card");
-    const noProductMessage = document.getElementById("noProduct");
+function updateJumlahHasil(jumlahTampil) {
+    if (jumlahHasil) {
+        jumlahHasil.textContent =
+            `Menampilkan ${jumlahTampil} dari ${productCards.length} produk`;
+    }
+}
 
-    catalogSearchInput.addEventListener("input", function() {
-        const keyword = this.value.toLowerCase().trim();
-        let visibleCount = 0;
+if (searchInput) {
+    searchInput.addEventListener("input", function() {
+        const keyword = searchInput.value.toLowerCase();
+        let jumlahProduk = 0;
 
-        catalogProductCards.forEach(function(card) {
-            const productName = card.querySelector("h3").textContent.toLowerCase();
+        productCards.forEach(function(card) {
+            const namaProduk = card.textContent.toLowerCase();
+            const cocok = namaProduk.includes(keyword);
 
-            const cocok = productName.includes(keyword);
             card.style.display = cocok ? "" : "none";
 
-            if (cocok) visibleCount++;
+            if (cocok) {
+                jumlahProduk++;
+            }
         });
 
+        updateJumlahHasil(jumlahProduk);
+
         if (noProductMessage) {
-            noProductMessage.hidden = visibleCount !== 0;
+            noProductMessage.style.display =
+                jumlahProduk === 0 ? "block" : "none";
         }
     });
 }
 
-// Dark Mode
+updateJumlahHasil(productCards.length);
+
+// 4. Dark Mode
 const themeToggle = document.getElementById("themeToggle");
 
 if (themeToggle) {
-    const savedTheme = localStorage.getItem("theme");
+    const temaTersimpan = localStorage.getItem("theme");
 
-    if (savedTheme === "dark") {
+    if (temaTersimpan === "dark") {
         document.body.classList.add("dark-mode");
         themeToggle.textContent = "☀️";
     }
@@ -93,14 +108,15 @@ if (themeToggle) {
     themeToggle.addEventListener("click", function() {
         document.body.classList.toggle("dark-mode");
 
-        const isDark = document.body.classList.contains("dark-mode");
+        const modeGelap = document.body.classList.contains("dark-mode");
 
-        themeToggle.textContent = isDark ? "☀️" : "🌙";
-        localStorage.setItem("theme", isDark ? "dark" : "light");
+        themeToggle.textContent = modeGelap ? "☀️" : "🌙";
+
+        localStorage.setItem("theme", modeGelap ? "dark" : "light");
     });
 }
 
-// Mobile Menu
+// 5. Mobile Menu
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -111,17 +127,20 @@ if (menuToggle && navLinks) {
         const menuOpen = navLinks.classList.contains("active");
 
         menuToggle.textContent = menuOpen ? "✕" : "☰";
-        menuToggle.setAttribute("aria-label", menuOpen ? "Tutup menu" : "Buka menu");
+        menuToggle.setAttribute(
+            "aria-label",
+            menuOpen ? "Tutup menu" : "Buka menu"
+        );
     });
 }
 
-// Tabs Detail Produk
+// 6. Tabs Detail Produk
 const tabButtons = document.querySelectorAll(".tab-button");
-const detailCards = document.querySelectorAll(".detail-card");
+const tabProducts = document.querySelectorAll("[data-category]");
 
 tabButtons.forEach(function(button) {
     button.addEventListener("click", function() {
-        const kategori = button.dataset.tab;
+        const kategori = button.getAttribute("data-tab");
 
         tabButtons.forEach(function(tab) {
             tab.classList.remove("active");
@@ -129,9 +148,14 @@ tabButtons.forEach(function(button) {
 
         button.classList.add("active");
 
-        detailCards.forEach(function(card) {
-            const cocok = kategori === "semua" || card.dataset.category === kategori;
-            card.style.display = cocok ? "" : "none";
+        tabProducts.forEach(function(product) {
+            const kategoriProduk = product.getAttribute("data-category");
+
+            if (kategori === "semua" || kategoriProduk === kategori) {
+                product.style.display = "";
+            } else {
+                product.style.display = "none";
+            }
         });
     });
 });
