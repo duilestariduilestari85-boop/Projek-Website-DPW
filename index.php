@@ -1,42 +1,10 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Beranda | Tebu Segar</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { corePlugins: { preflight: false } };
-  </script>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
+<?php
+$pageTitle = "Beranda | Tebu Segar";
+$activePage = "beranda";
 
-<header class="site-header">
-  <div class="container navbar">
-    <a href="index.html" class="brand">Tebu<span>Segar.</span></a>
+include 'includes/header.php';
+?>
 
-    <button type="button" id="menuToggle" class="menu-toggle" aria-label="Buka menu">
-      ☰
-    </button>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="index.html" class="active">Beranda</a>
-      <a href="katalog.html">Katalog</a>
-      <a href="tentang.html">Tentang</a>
-      <a href="kontak.html">Kontak</a>
-    </nav>
-
-    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Ganti tema">
-      🌙
-    </button>
-  </div>
-</header>
-
-<main>
   <section class="hero">
     <div class="container hero-content">
       <div class="hero-text">
@@ -47,8 +15,8 @@
           Sederhana, menyegarkan, dan cocok menemani aktivitas harianmu.
         </p>
         <div class="hero-actions">
-          <a href="katalog.html" class="btn btn-primary">Lihat Katalog</a>
-          <a href="tentang.html" class="btn btn-outline">Kenali Kami</a>
+          <a href="katalog.php" class="btn btn-primary">Lihat Katalog</a>
+          <a href="tentang.php" class="btn btn-outline">Kenali Kami</a>
         </div>
       </div>
 
@@ -130,7 +98,7 @@
       </div>
 
       <div class="center-action">
-        <a href="katalog.html" class="btn btn-primary">Lihat Semua Produk</a>
+        <a href="katalog.php" class="btn btn-primary">Lihat Semua Produk</a>
       </div>
     </div>
   </section>
@@ -144,7 +112,7 @@
           Tebu Segar hadir sebagai pilihan minuman sederhana dengan
           mengutamakan kesegaran sari tebu dan harga yang terjangkau.
         </p>
-        <a href="tentang.html" class="text-link">Selengkapnya tentang kami →</a>
+        <a href="tentang.php" class="text-link">Selengkapnya tentang kami →</a>
       </div>
       <div class="story-box">
         <span class="story-mark">TS</span>
@@ -153,65 +121,40 @@
       </div>
     </div>
   </section>
-  
-<section class="section faq-section">
-  <div class="container">
-    <div class="section-heading">
-      <span class="eyebrow">PUNYA PERTANYAAN?</span>
-      <h2>Pertanyaan yang Sering Diajukan</h2>
-      <p>Temukan jawaban dari beberapa pertanyaan tentang Tebu Segar.</p>
+
+  <section class="section faq-section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">PUNYA PERTANYAAN?</span>
+        <h2>Pertanyaan yang Sering Diajukan</h2>
+        <p>Temukan jawaban dari beberapa pertanyaan tentang Tebu Segar.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Apa itu Tebu Segar?</summary>
+          <p>Tebu Segar merupakan website yang menyediakan informasi dan pilihan minuman sari tebu segar.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Apa saja ukuran minuman yang tersedia?</summary>
+          <p>Tersedia beberapa pilihan ukuran minuman, mulai dari kecil, sedang, hingga besar.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Bagaimana cara melihat daftar produk dan harga?</summary>
+          <p>Pengunjung dapat membuka halaman Katalog untuk melihat daftar produk beserta harganya.</p>
+        </details>
+      </div>
     </div>
-
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary>Apa itu Tebu Segar?</summary>
-        <p>Tebu Segar merupakan website yang menyediakan informasi dan pilihan minuman sari tebu segar.</p>
-      </details>
-
-      <details class="faq-item">
-        <summary>Apa saja ukuran minuman yang tersedia?</summary>
-        <p>Tersedia beberapa pilihan ukuran minuman, mulai dari kecil, sedang, hingga besar.</p>
-      </details>
-
-      <details class="faq-item">
-        <summary>Bagaimana cara melihat daftar produk dan harga?</summary>
-        <p>Pengunjung dapat membuka halaman Katalog untuk melihat daftar produk beserta harganya.</p>
-      </details>
-    </div>
-  </div>
-</section>
+  </section>
 
   <section class="cta-section">
     <div class="container cta-content">
       <h2>Sudah Siap Menikmati Kesegaran?</h2>
       <p>Temukan pilihan minuman Tebu Segar yang sesuai dengan seleramu.</p>
-      <a href="katalog.html" class="btn btn-light">Jelajahi Katalog</a>
+      <a href="katalog.php" class="btn btn-light">Jelajahi Katalog</a>
     </div>
   </section>
-</main>
 
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div>
-      <a href="index.html" class="brand footer-brand">Tebu<span>Segar.</span></a>
-      <p>Kesegaran alami dalam setiap tegukan.</p>
-    </div>
-    <div>
-      <h3>Navigasi</h3>
-      <a href="index.html">Beranda</a>
-      <a href="katalog.html">Katalog</a>
-      <a href="tentang.html">Tentang</a>
-      <a href="kontak.html">Kontak</a>
-    </div>
-    <div>
-      <h3>Informasi</h3>
-      <p>Minuman sari tebu segar dengan pilihan ukuran dan harga terjangkau.</p>
-    </div>
-  </div>
-  <div class="container footer-bottom">© 2026 Tebu Segar. Semua hak dilindungi.</div>
-</footer>
-
-<script src="assets/js/main.js"></script>
-
-</body>
-</html>
+<?php include 'includes/footer.php'; ?>

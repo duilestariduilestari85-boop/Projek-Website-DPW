@@ -1,38 +1,12 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Katalog | Tebu Segar</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config = { corePlugins: { preflight: false } };</script>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
+<?php
+$pageTitle = "Katalog | Tebu Segar";
+$activePage = "katalog";
 
-<header class="site-header">
-  <div class="container navbar">
-    <a href="index.html" class="brand">Tebu<span>Segar.</span></a>
+require_once 'includes/header.php';
+require_once 'includes/data-produk.php';
+require_once 'includes/functions.php';
+?>
 
-    <button type="button" id="menuToggle" class="menu-toggle" aria-label="Buka menu">
-      ☰
-    </button>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="index.html">Beranda</a>
-      <a href="katalog.html" class="active">Katalog</a>
-      <a href="tentang.html">Tentang</a>
-      <a href="kontak.html">Kontak</a>
-    </nav>
-
-    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Ganti tema">
-      🌙
-    </button>
-  </div>
-</header>
-
-<main>
   <section class="page-banner">
     <div class="container">
       <span class="eyebrow">PILIHAN PRODUK</span>
@@ -56,7 +30,7 @@
 
       <!-- Jumlah Hasil -->
       <p id="jumlah-hasil" class="result-count">
-        Memuat produk...
+        Menampilkan <?= count($dataProduk) ?> produk
       </p>
 
       <!-- Filter Kategori -->
@@ -85,8 +59,61 @@
         </select>
       </div>
 
-      <!-- Daftar Produk Dinamis -->
+      <!-- Daftar Produk dari PHP -->
       <div class="product-grid" id="katalog-container">
+
+        <?php
+        $labelProduk = [
+            1 => "Praktis",
+            2 => "Pilihan Hemat",
+            3 => "Favorit",
+            4 => "Tersedia",
+            5 => "Ukuran Besar"
+        ];
+
+        $linkDetailProduk = [
+            1 => "detail-produk.php#kecil-dingin",
+            2 => "detail-produk.php#kecil-biasa",
+            3 => "detail-produk.php#sedang-dingin",
+            4 => "detail-produk.php#sedang-biasa",
+            5 => "detail-produk.php#besar-biasa"
+        ];
+        ?>
+
+        <?php foreach ($dataProduk as $produk): ?>
+          <article class="product-card" data-category="<?= htmlspecialchars($produk['kategori']) ?>">
+
+            <img
+              src="<?= htmlspecialchars($produk['gambar']) ?>"
+              alt="<?= htmlspecialchars($produk['nama']) ?>"
+            >
+
+            <div class="product-info">
+              <span class="product-tag">
+                <?= htmlspecialchars($labelProduk[$produk['id']] ?? "Tersedia") ?>
+              </span>
+
+              <h3><?= htmlspecialchars($produk['nama']) ?></h3>
+
+              <p><?= htmlspecialchars(singkatDeskripsi($produk['deskripsi'], 60)) ?></p>
+
+              <div class="product-bottom">
+                <strong class="product-price">
+                  <?= htmlspecialchars(formatRupiah($produk['harga'])) ?>
+                </strong>
+
+                <a
+                  href="<?= htmlspecialchars($linkDetailProduk[$produk['id']] ?? 'detail-produk.php') ?>"
+                  class="btn btn-small"
+                >
+                  Lihat Detail
+                </a>
+              </div>
+            </div>
+
+          </article>
+        <?php endforeach; ?>
+
       </div>
 
       <!-- Pesan Jika Produk Tidak Ditemukan -->
@@ -114,32 +141,15 @@
               <th>Harga</th>
             </tr>
           </thead>
+
           <tbody>
-            <tr>
-              <td>Es Tebu Kecil Dingin</td>
-              <td>Kecil</td>
-              <td>Rp2.000</td>
-            </tr>
-            <tr>
-              <td>Es Tebu Kecil Biasa</td>
-              <td>Kecil</td>
-              <td>Rp2.000</td>
-            </tr>
-            <tr>
-              <td>Es Tebu Sedang Dingin</td>
-              <td>Sedang</td>
-              <td>Rp5.000</td>
-            </tr>
-            <tr>
-              <td>Es Tebu Sedang Biasa</td>
-              <td>Sedang</td>
-              <td>Rp5.000</td>
-            </tr>
-            <tr>
-              <td>Es Tebu Besar Biasa</td>
-              <td>Besar</td>
-              <td>Rp10.000</td>
-            </tr>
+            <?php foreach ($dataProduk as $produk): ?>
+              <tr>
+                <td><?= htmlspecialchars($produk['nama']) ?></td>
+                <td><?= htmlspecialchars(ucfirst($produk['kategori'])) ?></td>
+                <td><?= htmlspecialchars(formatRupiah($produk['harga'])) ?></td>
+              </tr>
+            <?php endforeach; ?>
           </tbody>
         </table>
       </div>
@@ -159,35 +169,15 @@
     <div class="container cta-content">
       <h2>Ada yang Ingin Ditanyakan?</h2>
       <p>Hubungi kami untuk informasi lebih lanjut mengenai produk.</p>
-      <a href="kontak.html" class="btn btn-light">Hubungi Kami</a>
+      <a href="kontak.php" class="btn btn-light">Hubungi Kami</a>
     </div>
   </section>
-</main>
 
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div>
-      <a href="index.html" class="brand footer-brand">Tebu<span>Segar.</span></a>
-      <p>Kesegaran alami dalam setiap tegukan.</p>
-    </div>
-    <div>
-      <h3>Navigasi</h3>
-      <a href="index.html">Beranda</a>
-      <a href="katalog.html">Katalog</a>
-      <a href="tentang.html">Tentang</a>
-      <a href="kontak.html">Kontak</a>
-    </div>
-    <div>
-      <h3>Informasi</h3>
-      <p>Minuman sari tebu segar dengan pilihan ukuran dan harga terjangkau.</p>
-    </div>
-  </div>
-  <div class="container footer-bottom">
-    © 2026 Tebu Segar. Semua hak dilindungi.
-  </div>
-</footer>
+<script>
+  window.dataProduk = <?= json_encode(
+      $dataProduk,
+      JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+  ) ?>;
+</script>
 
-<script src="assets/js/main.js"></script>
-
-</body>
-</html>
+<?php require_once 'includes/footer.php'; ?>

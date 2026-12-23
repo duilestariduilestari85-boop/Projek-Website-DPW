@@ -53,19 +53,19 @@ faqItems.forEach(function(item) {
     });
 });
 
-// 3. Data dan Render Produk Dinamis
-let dataProduk = [];
+// 3. Data Produk dari PHP
+let dataProduk = window.dataProduk || [];
 
 const katalogContainer = document.getElementById("katalog-container");
 const jumlahHasil = document.getElementById("jumlah-hasil");
 const noProduct = document.getElementById("noProduct");
 
 const linkDetailProduk = {
-    1: "detail-produk.html#kecil-dingin",
-    2: "detail-produk.html#kecil-biasa",
-    3: "detail-produk.html#sedang-dingin",
-    4: "detail-produk.html#sedang-biasa",
-    5: "detail-produk.html#besar-biasa"
+    1: "detail-produk.php#kecil-dingin",
+    2: "detail-produk.php#kecil-biasa",
+    3: "detail-produk.php#sedang-dingin",
+    4: "detail-produk.php#sedang-biasa",
+    5: "detail-produk.php#besar-biasa"
 };
 
 const labelProduk = {
@@ -91,9 +91,9 @@ function renderProduk(daftarProduk) {
                     <p>${produk.deskripsi}</p>
                     <div class="product-bottom">
                         <strong class="product-price">
-                            Rp${produk.harga.toLocaleString("id-ID")}
+                            Rp${Number(produk.harga).toLocaleString("id-ID")}
                         </strong>
-                        <a href="${linkDetailProduk[produk.id] || "detail-produk.html"}"
+                        <a href="${linkDetailProduk[produk.id] || "detail-produk.php"}"
                            class="btn btn-small">
                             Lihat Detail
                         </a>
@@ -115,34 +115,12 @@ function renderProduk(daftarProduk) {
     }
 }
 
-// 4. Fetch API dan Memuat JSON
-async function muatDataProduk() {
-    if (!katalogContainer) return;
-
-    try {
-        const response = await fetch("assets/data/produk.json");
-
-        if (!response.ok) {
-            throw new Error("Gagal mengambil data produk.");
-        }
-
-        dataProduk = await response.json();
-
-        renderProduk(dataProduk);
-
-    } catch (error) {
-        console.error("Terjadi kesalahan:", error);
-
-        katalogContainer.innerHTML = "";
-        if (jumlahHasil) {
-            jumlahHasil.textContent = "Gagal memuat produk.";
-        }
-    }
+// Tampilkan data produk dari PHP
+if (katalogContainer && dataProduk.length > 0) {
+    renderProduk(dataProduk);
 }
 
-muatDataProduk();
-
-// 5. Live Search Produk
+// 4. Live Search Produk
 const searchInput = document.getElementById("search-produk");
 
 if (searchInput) {
@@ -165,7 +143,7 @@ if (searchInput) {
     });
 }
 
-// 6. Filter Kategori
+// 5. Filter Kategori
 const filterButtons = document.querySelectorAll(".filter-btn");
 
 filterButtons.forEach(function(button) {
@@ -192,7 +170,7 @@ filterButtons.forEach(function(button) {
     });
 });
 
-// 7. Sort Harga
+// 6. Sort Harga
 const sortHarga = document.getElementById("sort-harga");
 
 if (sortHarga) {
@@ -229,7 +207,7 @@ if (sortHarga) {
     });
 }
 
-// 8. Dark Mode
+// 7. Dark Mode
 const themeToggle = document.getElementById("themeToggle");
 
 if (themeToggle) {
@@ -251,7 +229,7 @@ if (themeToggle) {
     });
 }
 
-// 9. Mobile Menu
+// 8. Mobile Menu
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -269,7 +247,7 @@ if (menuToggle && navLinks) {
     });
 }
 
-// 10. Tabs Detail Produk
+// 9. Tabs Detail Produk
 const tabButtons = document.querySelectorAll(".tab-button");
 const tabProducts = document.querySelectorAll("[data-category]");
 
