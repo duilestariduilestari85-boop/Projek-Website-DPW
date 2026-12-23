@@ -33,7 +33,6 @@ if (batalHapus && hapusModal) {
 if (konfirmasiHapus && hapusModal) {
     konfirmasiHapus.addEventListener("click", function() {
         alert("Konfirmasi penghapusan berhasil!");
-
         hapusModal.classList.add("hidden");
         hapusModal.classList.remove("flex");
     });
@@ -54,47 +53,183 @@ faqItems.forEach(function(item) {
     });
 });
 
-// 3. Live Search dan Jumlah Hasil Produk
-const searchInput = document.getElementById("productSearch");
-const productCards = document.querySelectorAll(".product-card");
-const noProductMessage = document.getElementById("noProduct");
-const jumlahHasil = document.getElementById("jumlah-hasil");
+// 3. Data dan Render Produk Dinamis
+let dataProduk = [];
 
-function updateJumlahHasil(jumlahTampil) {
+const katalogContainer = document.getElementById("katalog-container");
+const jumlahHasil = document.getElementById("jumlah-hasil");
+const noProduct = document.getElementById("noProduct");
+
+const linkDetailProduk = {
+    1: "detail-produk.html#kecil-dingin",
+    2: "detail-produk.html#kecil-biasa",
+    3: "detail-produk.html#sedang-dingin",
+    4: "detail-produk.html#sedang-biasa",
+    5: "detail-produk.html#besar-biasa"
+};
+
+const labelProduk = {
+    1: "Praktis",
+    2: "Pilihan Hemat",
+    3: "Favorit",
+    4: "Tersedia",
+    5: "Ukuran Besar"
+};
+
+function renderProduk(daftarProduk) {
+    if (!katalogContainer) return;
+
+    katalogContainer.innerHTML = "";
+
+    daftarProduk.forEach(function(produk) {
+        const kartu = `
+            <article class="product-card" data-category="${produk.kategori}">
+                <img src="${produk.gambar}" alt="${produk.nama}">
+                <div class="product-info">
+                    <span class="product-tag">${labelProduk[produk.id] || "Tersedia"}</span>
+                    <h3>${produk.nama}</h3>
+                    <p>${produk.deskripsi}</p>
+                    <div class="product-bottom">
+                        <strong class="product-price">
+                            Rp${produk.harga.toLocaleString("id-ID")}
+                        </strong>
+                        <a href="${linkDetailProduk[produk.id] || "detail-produk.html"}"
+                           class="btn btn-small">
+                            Lihat Detail
+                        </a>
+                    </div>
+                </div>
+            </article>
+        `;
+
+        katalogContainer.innerHTML += kartu;
+    });
+
     if (jumlahHasil) {
         jumlahHasil.textContent =
-            `Menampilkan ${jumlahTampil} dari ${productCards.length} produk`;
+            `Menampilkan ${daftarProduk.length} dari ${dataProduk.length} produk`;
+    }
+
+    if (noProduct) {
+        noProduct.hidden = daftarProduk.length !== 0;
     }
 }
+
+// 4. Fetch API dan Memuat JSON
+async function muatDataProduk() {
+    if (!katalogContainer) return;
+
+    try {
+        const response = await fetch("assets/data/produk.json");
+
+        if (!response.ok) {
+            throw new Error("Gagal mengambil data produk.");
+        }
+
+        dataProduk = await response.json();
+
+        renderProduk(dataProduk);
+
+    } catch (error) {
+        console.error("Terjadi kesalahan:", error);
+
+        katalogContainer.innerHTML = "";
+        if (jumlahHasil) {
+            jumlahHasil.textContent = "Gagal memuat produk.";
+        }
+    }
+}
+
+muatDataProduk();
+
+// 5. Live Search Produk
+const searchInput = document.getElementById("search-produk");
 
 if (searchInput) {
     searchInput.addEventListener("input", function() {
         const keyword = searchInput.value.toLowerCase();
-        let jumlahProduk = 0;
 
-        productCards.forEach(function(card) {
-            const namaProduk = card.textContent.toLowerCase();
-            const cocok = namaProduk.includes(keyword);
-
-            card.style.display = cocok ? "" : "none";
-
-            if (cocok) {
-                jumlahProduk++;
-            }
+        document.querySelectorAll(".filter-btn").forEach(function(button) {
+            button.classList.toggle(
+                "active",
+                button.dataset.kategori === "semua"
+            );
         });
 
-        updateJumlahHasil(jumlahProduk);
+        const hasilSearch = dataProduk.filter(function(produk) {
+            return produk.nama.toLowerCase().includes(keyword) ||
+                   produk.kategori.toLowerCase().includes(keyword);
+        });
 
-        if (noProductMessage) {
-            noProductMessage.style.display =
-                jumlahProduk === 0 ? "block" : "none";
-        }
+        renderProduk(hasilSearch);
     });
 }
 
-updateJumlahHasil(productCards.length);
+// 6. Filter Kategori
+const filterButtons = document.querySelectorAll(".filter-btn");
 
-// 4. Dark Mode
+filterButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+        const kategori = button.dataset.kategori;
+
+        filterButtons.forEach(function(btn) {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        if (searchInput) {
+            searchInput.value = "";
+        }
+
+        const hasilFilter = kategori === "semua"
+            ? dataProduk
+            : dataProduk.filter(function(produk) {
+                return produk.kategori === kategori;
+            });
+
+        renderProduk(hasilFilter);
+    });
+});
+
+// 7. Sort Harga
+const sortHarga = document.getElementById("sort-harga");
+
+if (sortHarga) {
+    sortHarga.addEventListener("change", function() {
+        const keyword = searchInput ? searchInput.value.toLowerCase() : "";
+
+        const tombolAktif = document.querySelector(".filter-btn.active");
+        const kategori = tombolAktif
+            ? tombolAktif.dataset.kategori
+            : "semua";
+
+        let hasil = dataProduk.filter(function(produk) {
+            const cocokNama =
+                produk.nama.toLowerCase().includes(keyword) ||
+                produk.kategori.toLowerCase().includes(keyword);
+
+            const cocokKategori =
+                kategori === "semua" || produk.kategori === kategori;
+
+            return cocokNama && cocokKategori;
+        });
+
+        if (sortHarga.value === "termurah") {
+            hasil = [...hasil].sort(function(a, b) {
+                return a.harga - b.harga;
+            });
+        } else if (sortHarga.value === "termahal") {
+            hasil = [...hasil].sort(function(a, b) {
+                return b.harga - a.harga;
+            });
+        }
+
+        renderProduk(hasil);
+    });
+}
+
+// 8. Dark Mode
 const themeToggle = document.getElementById("themeToggle");
 
 if (themeToggle) {
@@ -116,7 +251,7 @@ if (themeToggle) {
     });
 }
 
-// 5. Mobile Menu
+// 9. Mobile Menu
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -134,7 +269,7 @@ if (menuToggle && navLinks) {
     });
 }
 
-// 6. Tabs Detail Produk
+// 10. Tabs Detail Produk
 const tabButtons = document.querySelectorAll(".tab-button");
 const tabProducts = document.querySelectorAll("[data-category]");
 

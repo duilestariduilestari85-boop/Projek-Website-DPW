@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -49,86 +48,48 @@
       <div class="catalog-search">
         <input
           type="search"
-          id="productSearch"
+          id="search-produk"
           placeholder="Cari produk..."
           aria-label="Cari produk"
         >
       </div>
 
+      <!-- Jumlah Hasil -->
       <p id="jumlah-hasil" class="result-count">
-        Menampilkan 5 dari 5 produk
+        Memuat produk...
       </p>
 
-      <!-- Daftar Produk -->
-      <div class="product-grid">
-
-        <article class="product-card">
-          <img src="images/es_tebu_kecil_dingin.jpeg" alt="Es tebu kecil dingin">
-          <div class="product-info">
-            <span class="product-tag">Praktis</span>
-            <h3>Es Tebu Kecil Dingin</h3>
-            <p>Minuman sari tebu ukuran kecil yang disajikan dingin.</p>
-            <div class="product-bottom">
-              <strong class="product-price">Rp2.000</strong>
-              <a href="detail-produk.html#kecil-dingin" class="btn btn-small">Lihat Detail</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <img src="images/es_tebu_kecil_biasa.jpeg" alt="Es tebu kecil biasa">
-          <div class="product-info">
-            <span class="product-tag">Pilihan Hemat</span>
-            <h3>Es Tebu Kecil Biasa</h3>
-            <p>Ukuran kecil untuk menikmati sari tebu dengan praktis.</p>
-            <div class="product-bottom">
-              <strong class="product-price">Rp2.000</strong>
-              <a href="detail-produk.html#kecil-biasa" class="btn btn-small">Lihat Detail</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <img src="images/es_tebu_sedang_dingin.jpeg" alt="Es tebu sedang dingin">
-          <div class="product-info">
-            <span class="product-tag">Favorit</span>
-            <h3>Es Tebu Sedang Dingin</h3>
-            <p>Ukuran sedang dengan sajian dingin yang menyegarkan.</p>
-            <div class="product-bottom">
-              <strong class="product-price">Rp5.000</strong>
-              <a href="detail-produk.html#sedang-dingin" class="btn btn-small">Lihat Detail</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <img src="images/es_tebu_sedang_biasa.jpeg" alt="Es tebu sedang biasa">
-          <div class="product-info">
-            <span class="product-tag">Tersedia</span>
-            <h3>Es Tebu Sedang Biasa</h3>
-            <p>Pilihan ukuran sedang untuk dinikmati kapan saja.</p>
-            <div class="product-bottom">
-              <strong class="product-price">Rp5.000</strong>
-              <a href="detail-produk.html#sedang-biasa" class="btn btn-small">Lihat Detail</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <img src="images/es_tebu_besar_biasa.jpeg" alt="Es tebu besar biasa">
-          <div class="product-info">
-            <span class="product-tag">Ukuran Besar</span>
-            <h3>Es Tebu Besar Biasa</h3>
-            <p>Pilihan ukuran besar untuk porsi yang lebih banyak.</p>
-            <div class="product-bottom">
-              <strong class="product-price">Rp10.000</strong>
-              <a href="detail-produk.html#besar-biasa" class="btn btn-small">Lihat Detail</a>
-            </div>
-          </div>
-        </article>
-
+      <!-- Filter Kategori -->
+      <div class="filter-kategori">
+        <button type="button" class="filter-btn active" data-kategori="semua">
+          Semua
+        </button>
+        <button type="button" class="filter-btn" data-kategori="kecil">
+          Kecil
+        </button>
+        <button type="button" class="filter-btn" data-kategori="sedang">
+          Sedang
+        </button>
+        <button type="button" class="filter-btn" data-kategori="besar">
+          Besar
+        </button>
       </div>
 
+      <!-- Sort Harga -->
+      <div class="sort-produk">
+        <label for="sort-harga">Urutkan harga:</label>
+        <select id="sort-harga">
+          <option value="default">Default</option>
+          <option value="termurah">Termurah</option>
+          <option value="termahal">Termahal</option>
+        </select>
+      </div>
+
+      <!-- Daftar Produk Dinamis -->
+      <div class="product-grid" id="katalog-container">
+      </div>
+
+      <!-- Pesan Jika Produk Tidak Ditemukan -->
       <p id="noProduct" class="no-product" hidden>
         Produk tidak ditemukan.
       </p>
@@ -147,14 +108,38 @@
       <div class="table-wrapper">
         <table class="price-table">
           <thead>
-            <tr><th>Nama Produk</th><th>Ukuran</th><th>Harga</th></tr>
+            <tr>
+              <th>Nama Produk</th>
+              <th>Ukuran</th>
+              <th>Harga</th>
+            </tr>
           </thead>
           <tbody>
-            <tr><td>Es Tebu Kecil Dingin</td><td>Kecil</td><td>Rp2.000</td></tr>
-            <tr><td>Es Tebu Kecil Biasa</td><td>Kecil</td><td>Rp2.000</td></tr>
-            <tr><td>Es Tebu Sedang Dingin</td><td>Sedang</td><td>Rp5.000</td></tr>
-            <tr><td>Es Tebu Sedang Biasa</td><td>Sedang</td><td>Rp5.000</td></tr>
-            <tr><td>Es Tebu Besar Biasa</td><td>Besar</td><td>Rp10.000</td></tr>
+            <tr>
+              <td>Es Tebu Kecil Dingin</td>
+              <td>Kecil</td>
+              <td>Rp2.000</td>
+            </tr>
+            <tr>
+              <td>Es Tebu Kecil Biasa</td>
+              <td>Kecil</td>
+              <td>Rp2.000</td>
+            </tr>
+            <tr>
+              <td>Es Tebu Sedang Dingin</td>
+              <td>Sedang</td>
+              <td>Rp5.000</td>
+            </tr>
+            <tr>
+              <td>Es Tebu Sedang Biasa</td>
+              <td>Sedang</td>
+              <td>Rp5.000</td>
+            </tr>
+            <tr>
+              <td>Es Tebu Besar Biasa</td>
+              <td>Besar</td>
+              <td>Rp10.000</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -181,15 +166,28 @@
 
 <footer class="site-footer">
   <div class="container footer-grid">
-    <div><a href="index.html" class="brand footer-brand">Tebu<span>Segar.</span></a><p>Kesegaran alami dalam setiap tegukan.</p></div>
-    <div><h3>Navigasi</h3><a href="index.html">Beranda</a><a href="katalog.html">Katalog</a><a href="tentang.html">Tentang</a><a href="kontak.html">Kontak</a></div>
-    <div><h3>Informasi</h3><p>Minuman sari tebu segar dengan pilihan ukuran dan harga terjangkau.</p></div>
+    <div>
+      <a href="index.html" class="brand footer-brand">Tebu<span>Segar.</span></a>
+      <p>Kesegaran alami dalam setiap tegukan.</p>
+    </div>
+    <div>
+      <h3>Navigasi</h3>
+      <a href="index.html">Beranda</a>
+      <a href="katalog.html">Katalog</a>
+      <a href="tentang.html">Tentang</a>
+      <a href="kontak.html">Kontak</a>
+    </div>
+    <div>
+      <h3>Informasi</h3>
+      <p>Minuman sari tebu segar dengan pilihan ukuran dan harga terjangkau.</p>
+    </div>
   </div>
-  <div class="container footer-bottom">© 2026 Tebu Segar. Semua hak dilindungi.</div>
+  <div class="container footer-bottom">
+    © 2026 Tebu Segar. Semua hak dilindungi.
+  </div>
 </footer>
 
 <script src="assets/js/main.js"></script>
 
 </body>
 </html>
-```
