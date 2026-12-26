@@ -1,4 +1,6 @@
 <?php
+require_once 'includes/proteksi.php';
+
 $pageTitle = "Dashboard Admin | Tebu Segar";
 $activePage = "dashboard";
 

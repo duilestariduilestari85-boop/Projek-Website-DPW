@@ -1,4 +1,5 @@
 <?php
+require_once 'includes/proteksi.php';
 require_once '../includes/koneksi.php';
 
 $pageTitle = "Tambah Produk | Tebu Segar";
@@ -19,12 +20,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $stok = trim($_POST["stok"] ?? "");
     $deskripsi = trim($_POST["deskripsi"] ?? "");
 
-    // Validasi nama produk
     if (strlen($nama) < 3) {
         $error[] = "Nama produk minimal 3 karakter.";
     }
 
-    // Validasi nama duplikat
     if ($nama !== "") {
         $stmt = $pdo->prepare(
             "SELECT COUNT(*) FROM produk WHERE nama = ?"
@@ -36,17 +35,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 
-    // Validasi kategori
     if ($kategori !== "Tebu Segar") {
         $error[] = "Kategori produk tidak valid.";
     }
 
-    // Validasi harga
     if (!is_numeric($harga) || $harga < 0) {
         $error[] = "Harga harus berupa angka dan tidak boleh negatif.";
     }
 
-    // Validasi stok
     if (
         filter_var($stok, FILTER_VALIDATE_INT) === false ||
         (int) $stok < 0
@@ -54,12 +50,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $error[] = "Stok harus berupa bilangan bulat dan tidak boleh negatif.";
     }
 
-    // Validasi deskripsi
     if (strlen($deskripsi) < 10) {
         $error[] = "Deskripsi produk minimal 10 karakter.";
     }
 
-    // Simpan produk jika tidak ada error
     if (empty($error)) {
         $gambar = "assets/img/placeholder-produk.svg";
 

@@ -1,4 +1,47 @@
 <?php
+session_start();
+
+require_once '../includes/koneksi.php';
+
+if (isset($_SESSION['admin_id'])) {
+    header("Location: dashboard.php");
+    exit;
+}
+
+$error = '';
+$username = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
+
+    if ($username === '' || $password === '') {
+        $error = 'Username dan password wajib diisi.';
+    } else {
+        $stmt = $pdo->prepare(
+            "SELECT id, username, password FROM admin WHERE username = :username LIMIT 1"
+        );
+
+        $stmt->execute([
+            ':username' => $username
+        ]);
+
+        $admin = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($admin && password_verify($password, $admin['password'])) {
+            session_regenerate_id(true);
+
+            $_SESSION['admin_id'] = $admin['id'];
+            $_SESSION['admin_username'] = $admin['username'];
+
+            header("Location: dashboard.php");
+            exit;
+        } else {
+            $error = 'Username atau password salah.';
+        }
+    }
+}
+
 $pageTitle = "Login Admin | Tebu Segar";
 ?>
 
@@ -50,7 +93,13 @@ $pageTitle = "Login Admin | Tebu Segar";
             </p>
         </div>
 
-        <form action="#" method="POST" class="space-y-5">
+        <?php if ($error !== ''): ?>
+            <div class="mb-5 p-3 bg-red-50 border border-red-200 text-red-700 rounded-xl text-sm">
+                <?= htmlspecialchars($error) ?>
+            </div>
+        <?php endif; ?>
+
+        <form action="login.php" method="POST" class="space-y-5">
 
             <div>
                 <label for="username" class="block text-sm font-medium text-gray-700 mb-2">
@@ -62,6 +111,8 @@ $pageTitle = "Login Admin | Tebu Segar";
                     id="username"
                     name="username"
                     placeholder="Masukkan username"
+                    value="<?= htmlspecialchars($username) ?>"
+                    autocomplete="username"
                     required
                     class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500"
                 >
@@ -77,6 +128,7 @@ $pageTitle = "Login Admin | Tebu Segar";
                     id="password"
                     name="password"
                     placeholder="Masukkan password"
+                    autocomplete="current-password"
                     required
                     class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500"
                 >

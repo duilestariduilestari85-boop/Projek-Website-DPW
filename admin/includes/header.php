@@ -46,7 +46,11 @@
             🌱 Tebu Segar
         </h1>
 
-        <p class="text-green-200 text-sm mb-10">Admin Panel</p>
+        <p class="text-green-200 text-sm mb-4">Admin Panel</p>
+
+        <p class="text-green-100 text-sm mb-8">
+            👤 <?= htmlspecialchars($_SESSION['admin_username'] ?? 'Admin') ?>
+        </p>
 
         <nav class="space-y-2">
             <a href="dashboard.php"
@@ -65,8 +69,8 @@
         </nav>
 
         <div class="mt-10 pt-6 border-t border-green-700">
-            <a href="login.php" class="block text-green-200 hover:text-white px-4 py-2">
-                Keluar
+            <a href="logout.php" class="block text-green-200 hover:text-white px-4 py-2">
+                🚪 Logout
             </a>
         </div>
     </aside>
