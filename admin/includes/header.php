@@ -42,7 +42,10 @@
 <div class="min-h-screen flex flex-col md:flex-row">
 
     <aside class="w-full md:w-64 md:flex-shrink-0 bg-green-900 text-white p-6">
-        <h1 class="text-2xl font-bold mb-2">🌱 Tebu Segar</h1>
+        <h1 class="text-2xl font-bold mb-2 text-[#F5F5E8]">
+            🌱 Tebu Segar
+        </h1>
+
         <p class="text-green-200 text-sm mb-10">Admin Panel</p>
 
         <nav class="space-y-2">

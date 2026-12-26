@@ -1,6 +1,12 @@
 <?php
+require_once '../includes/koneksi.php';
+
 $pageTitle = "Kelola Produk | Tebu Segar";
 $activePage = "produk";
+
+// Ambil seluruh produk dari database
+$stmt = $pdo->query("SELECT * FROM produk ORDER BY id ASC");
+$dataProduk = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 require_once 'includes/header.php';
 ?>
@@ -17,16 +23,36 @@ require_once 'includes/header.php';
     </a>
 </header>
 
+<?php if (isset($_GET['sukses'])): ?>
+    <?php
+    $pesanSukses = [
+        'tambah' => 'Produk berhasil ditambahkan.',
+        'ubah' => 'Produk berhasil diperbarui.',
+        'hapus' => 'Produk berhasil dihapus.'
+    ];
+    ?>
+
+    <?php if (isset($pesanSukses[$_GET['sukses']])): ?>
+        <div class="bg-green-50 border border-green-200 text-green-700 rounded-xl p-4 mb-6">
+            <?= htmlspecialchars($pesanSukses[$_GET['sukses']]) ?>
+        </div>
+    <?php endif; ?>
+<?php endif; ?>
+
 <section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
 
     <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
         <h3 class="text-lg font-bold text-gray-800">Daftar Produk</h3>
-        <p class="text-sm text-gray-500">Total: 3 produk</p>
+        <p class="text-sm text-gray-500">
+            Total: <?= count($dataProduk) ?> produk
+        </p>
     </div>
 
     <div class="overflow-x-auto">
         <table class="w-full text-left min-w-[750px]">
-            <caption class="sr-only">Daftar produk Tebu Segar beserta harga, kategori, status, dan tindakan.</caption>
+            <caption class="sr-only">
+                Daftar produk Tebu Segar beserta harga, kategori, status, dan tindakan.
+            </caption>
 
             <thead>
                 <tr class="bg-gray-50 text-gray-600 text-sm">
@@ -41,53 +67,75 @@ require_once 'includes/header.php';
 
             <tbody class="divide-y divide-gray-100 text-sm">
 
-                <tr>
-                    <td class="px-4 py-5">1</td>
-                    <td class="px-4 py-5 font-semibold text-gray-800">Tebu Segar Ukuran Kecil</td>
-                    <td class="px-4 py-5 text-gray-600">Tebu Segar</td>
-                    <td class="px-4 py-5 text-gray-700">Rp2.000</td>
-                    <td class="px-4 py-5">
-                        <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">Tersedia</span>
-                    </td>
-                    <td class="px-4 py-5">
-                        <div class="flex gap-2">
-                            <a href="edit-produk.php" class="bg-blue-100 text-blue-700 px-3 py-2 rounded-lg font-medium hover:bg-blue-200">Edit</a>
-                            <a href="#" class="btn-hapus bg-red-100 text-red-700 px-3 py-2 rounded-lg font-medium hover:bg-red-200">Hapus</a>
-                        </div>
-                    </td>
-                </tr>
+                <?php if (empty($dataProduk)): ?>
+                    <tr>
+                        <td colspan="6" class="px-4 py-8 text-center text-gray-500">
+                            Belum ada produk.
+                        </td>
+                    </tr>
+                <?php else: ?>
 
-                <tr>
-                    <td class="px-4 py-5">2</td>
-                    <td class="px-4 py-5 font-semibold text-gray-800">Tebu Segar Ukuran Sedang</td>
-                    <td class="px-4 py-5 text-gray-600">Tebu Segar</td>
-                    <td class="px-4 py-5 text-gray-700">Rp5.000</td>
-                    <td class="px-4 py-5">
-                        <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-semibold">Stok Sedikit</span>
-                    </td>
-                    <td class="px-4 py-5">
-                        <div class="flex gap-2">
-                            <a href="edit-produk.php" class="bg-blue-100 text-blue-700 px-3 py-2 rounded-lg font-medium hover:bg-blue-200">Edit</a>
-                            <a href="#" class="btn-hapus bg-red-100 text-red-700 px-3 py-2 rounded-lg font-medium hover:bg-red-200">Hapus</a>
-                        </div>
-                    </td>
-                </tr>
+                    <?php foreach ($dataProduk as $index => $produk): ?>
+                        <?php
+                        $stokProduk = (int) $produk['stok'];
 
-                <tr>
-                    <td class="px-4 py-5">3</td>
-                    <td class="px-4 py-5 font-semibold text-gray-800">Tebu Segar Ukuran Besar</td>
-                    <td class="px-4 py-5 text-gray-600">Tebu Segar</td>
-                    <td class="px-4 py-5 text-gray-700">Rp10.000</td>
-                    <td class="px-4 py-5">
-                        <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-semibold">Habis</span>
-                    </td>
-                    <td class="px-4 py-5">
-                        <div class="flex gap-2">
-                            <a href="edit-produk.php" class="bg-blue-100 text-blue-700 px-3 py-2 rounded-lg font-medium hover:bg-blue-200">Edit</a>
-                            <a href="#" class="btn-hapus bg-red-100 text-red-700 px-3 py-2 rounded-lg font-medium hover:bg-red-200">Hapus</a>
-                        </div>
-                    </td>
-                </tr>
+                        if ($stokProduk <= 0) {
+                            $status = "Habis";
+                            $warnaStatus = "bg-red-100 text-red-700";
+                        } elseif ($stokProduk <= 5) {
+                            $status = "Stok Sedikit";
+                            $warnaStatus = "bg-yellow-100 text-yellow-700";
+                        } else {
+                            $status = "Tersedia";
+                            $warnaStatus = "bg-green-100 text-green-700";
+                        }
+                        ?>
+
+                        <tr>
+                            <td class="px-4 py-5">
+                                <?= $index + 1 ?>
+                            </td>
+
+                            <td class="px-4 py-5 font-semibold text-gray-800">
+                                <?= htmlspecialchars($produk['nama']) ?>
+                            </td>
+
+                            <td class="px-4 py-5 text-gray-600">
+                                <?= htmlspecialchars($produk['kategori']) ?>
+                            </td>
+
+                            <td class="px-4 py-5 text-gray-700">
+                                Rp<?= number_format((float) $produk['harga'], 0, ',', '.') ?>
+                            </td>
+
+                            <td class="px-4 py-5">
+                                <span class="<?= $warnaStatus ?> px-3 py-1 rounded-full text-xs font-semibold">
+                                    <?= $status ?>
+                                </span>
+                            </td>
+
+                            <td class="px-4 py-5">
+                                <div class="flex gap-2">
+                                    <a
+                                        href="edit-produk.php?id=<?= (int) $produk['id'] ?>"
+                                        class="bg-blue-100 text-blue-700 px-3 py-2 rounded-lg font-medium hover:bg-blue-200"
+                                    >
+                                        Edit
+                                    </a>
+
+                                    <a
+                                        href="hapus-produk.php?id=<?= (int) $produk['id'] ?>"
+                                        class="btn-hapus bg-red-100 text-red-700 px-3 py-2 rounded-lg font-medium hover:bg-red-200"
+                                    >
+                                        Hapus
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+
+                    <?php endforeach; ?>
+
+                <?php endif; ?>
 
             </tbody>
         </table>
@@ -118,6 +166,4 @@ require_once 'includes/header.php';
     </div>
 </div>
 
-<?php
-require_once 'includes/footer.php';
-?>
+<?php require_once 'includes/footer.php'; ?>

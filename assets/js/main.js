@@ -12,9 +12,13 @@ const hapusModal = document.getElementById("hapusModal");
 const batalHapus = document.getElementById("batalHapus");
 const konfirmasiHapus = document.getElementById("konfirmasiHapus");
 
+let linkHapusProduk = "";
+
 document.querySelectorAll(".btn-hapus").forEach(function(tombol) {
     tombol.addEventListener("click", function(event) {
         event.preventDefault();
+
+        linkHapusProduk = tombol.href;
 
         if (hapusModal) {
             hapusModal.classList.remove("hidden");
@@ -27,14 +31,17 @@ if (batalHapus && hapusModal) {
     batalHapus.addEventListener("click", function() {
         hapusModal.classList.add("hidden");
         hapusModal.classList.remove("flex");
+        linkHapusProduk = "";
     });
 }
 
 if (konfirmasiHapus && hapusModal) {
     konfirmasiHapus.addEventListener("click", function() {
-        alert("Konfirmasi penghapusan berhasil!");
-        hapusModal.classList.add("hidden");
-        hapusModal.classList.remove("flex");
+        if (linkHapusProduk && !linkHapusProduk.endsWith("#")) {
+            window.location.href = linkHapusProduk;
+        } else {
+            alert("Link penghapusan produk belum diatur.");
+        }
     });
 }
 
@@ -60,7 +67,6 @@ const katalogContainer = document.getElementById("katalog-container");
 const jumlahHasil = document.getElementById("jumlah-hasil");
 const noProduct = document.getElementById("noProduct");
 
-// Link detail produk diperbarui menggunakan ID database
 const linkDetailProduk = {
     1: "detail-produk.php?id=1",
     2: "detail-produk.php?id=2",
@@ -116,7 +122,6 @@ function renderProduk(daftarProduk) {
     }
 }
 
-// Tampilkan data produk dari PHP
 if (katalogContainer && dataProduk.length > 0) {
     renderProduk(dataProduk);
 }
