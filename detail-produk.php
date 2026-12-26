@@ -1,7 +1,41 @@
 <?php
 $pageTitle = "Detail Produk | Tebu Segar";
 $activePage = "";
-require_once 'includes/header.php';
+
+require_once 'includes/koneksi.php';
+require_once 'includes/functions.php';
+
+$produk = null;
+
+// Validasi ID produk dari URL
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+if ($id !== false && $id !== null && $id > 0) {
+    // Ambil produk berdasarkan ID menggunakan PDO prepared statement
+    $query = "SELECT * FROM produk WHERE id = :id";
+    $stmt = $pdo->prepare($query);
+    $stmt->execute(['id' => $id]);
+
+    $produk = $stmt->fetch(PDO::FETCH_ASSOC);
+}
+
+// Label produk
+$labelProduk = [
+    1 => "Praktis",
+    2 => "Pilihan Hemat",
+    3 => "Favorit",
+    4 => "Tersedia",
+    5 => "Ukuran Besar"
+];
+
+// Menentukan sajian
+$sajian = "Biasa";
+
+if ($produk && stripos($produk['nama'], 'Dingin') !== false) {
+    $sajian = "Dingin";
+}
+
+include 'includes/header.php';
 ?>
 
 <section class="page-banner">
@@ -18,105 +52,76 @@ require_once 'includes/header.php';
 </section>
 
 <section class="section">
-  <div class="container">
-    <div class="product-tabs">
-      <button class="tab-button active" data-tab="semua">Semua</button>
-      <button class="tab-button" data-tab="kecil">Kecil</button>
-      <button class="tab-button" data-tab="sedang">Sedang</button>
-      <button class="tab-button" data-tab="besar">Besar</button>
-    </div>
-  </div>
-
   <div class="container detail-list">
 
-    <article class="detail-card" id="kecil-dingin" data-category="kecil">
-      <img src="images/es_tebu_kecil_dingin.jpeg" alt="Es tebu kecil dingin">
-      <div class="detail-content">
-        <span class="product-tag">Praktis</span>
-        <h2>Es Tebu Kecil Dingin</h2>
-        <p>Pilihan minuman sari tebu ukuran kecil yang disajikan dingin untuk menemani aktivitas sehari-hari.</p>
-        <dl class="product-specs">
-          <div><dt>Kategori</dt><dd>Minuman sari tebu</dd></div>
-          <div><dt>Ukuran</dt><dd>Kecil</dd></div>
-          <div><dt>Sajian</dt><dd>Dingin</dd></div>
-          <div><dt>Bahan utama</dt><dd>Sari tebu</dd></div>
-        </dl>
-        <strong class="detail-price">Rp2.000</strong>
-        <a href="katalog.php" class="btn btn-primary">Kembali ke Katalog</a>
-      </div>
-    </article>
+    <?php if ($produk): ?>
 
-    <article class="detail-card" id="kecil-biasa" data-category="kecil">
-      <img src="images/es_tebu_kecil_biasa.jpeg" alt="Es tebu kecil biasa">
-      <div class="detail-content">
-        <span class="product-tag">Pilihan Hemat</span>
-        <h2>Es Tebu Kecil Biasa</h2>
-        <p>Minuman sari tebu ukuran kecil untuk pilihan yang sederhana dan praktis.</p>
-        <dl class="product-specs">
-          <div><dt>Kategori</dt><dd>Minuman sari tebu</dd></div>
-          <div><dt>Ukuran</dt><dd>Kecil</dd></div>
-          <div><dt>Sajian</dt><dd>Biasa</dd></div>
-          <div><dt>Bahan utama</dt><dd>Sari tebu</dd></div>
-        </dl>
-        <strong class="detail-price">Rp2.000</strong>
-        <a href="katalog.php" class="btn btn-primary">Kembali ke Katalog</a>
-      </div>
-    </article>
+      <article
+        class="detail-card"
+        id="produk-<?= (int) $produk['id'] ?>"
+        data-category="<?= htmlspecialchars($produk['kategori'], ENT_QUOTES, 'UTF-8') ?>"
+      >
+        <img
+          src="<?= htmlspecialchars($produk['gambar'], ENT_QUOTES, 'UTF-8') ?>"
+          alt="<?= htmlspecialchars($produk['nama'], ENT_QUOTES, 'UTF-8') ?>"
+        >
 
-    <article class="detail-card" id="sedang-dingin" data-category="sedang">
-      <img src="images/es_tebu_sedang_dingin.jpeg" alt="Es tebu sedang dingin">
-      <div class="detail-content">
-        <span class="product-tag">Favorit</span>
-        <h2>Es Tebu Sedang Dingin</h2>
-        <p>Ukuran sedang dengan sajian dingin yang cocok dinikmati saat cuaca panas.</p>
-        <dl class="product-specs">
-          <div><dt>Kategori</dt><dd>Minuman sari tebu</dd></div>
-          <div><dt>Ukuran</dt><dd>Sedang</dd></div>
-          <div><dt>Sajian</dt><dd>Dingin</dd></div>
-          <div><dt>Bahan utama</dt><dd>Sari tebu</dd></div>
-        </dl>
-        <strong class="detail-price">Rp5.000</strong>
-        <a href="katalog.php" class="btn btn-primary">Kembali ke Katalog</a>
-      </div>
-    </article>
+        <div class="detail-content">
+          <span class="product-tag">
+            <?= htmlspecialchars($labelProduk[$produk['id']] ?? "Tersedia") ?>
+          </span>
 
-    <article class="detail-card" id="sedang-biasa" data-category="sedang">
-      <img src="images/es_tebu_sedang_biasa.jpeg" alt="Es tebu sedang biasa">
-      <div class="detail-content">
-        <span class="product-tag">Tersedia</span>
-        <h2>Es Tebu Sedang Biasa</h2>
-        <p>Pilihan ukuran sedang bagi yang ingin menikmati sari tebu dengan porsi lebih banyak.</p>
-        <dl class="product-specs">
-          <div><dt>Kategori</dt><dd>Minuman sari tebu</dd></div>
-          <div><dt>Ukuran</dt><dd>Sedang</dd></div>
-          <div><dt>Sajian</dt><dd>Biasa</dd></div>
-          <div><dt>Bahan utama</dt><dd>Sari tebu</dd></div>
-        </dl>
-        <strong class="detail-price">Rp5.000</strong>
-        <a href="katalog.php" class="btn btn-primary">Kembali ke Katalog</a>
-      </div>
-    </article>
+          <h2><?= htmlspecialchars($produk['nama'], ENT_QUOTES, 'UTF-8') ?></h2>
 
-    <article class="detail-card" id="besar-biasa" data-category="besar">
-      <img src="images/es_tebu_besar_biasa.jpeg" alt="Es tebu besar biasa">
-      <div class="detail-content">
-        <span class="product-tag">Ukuran Besar</span>
-        <h2>Es Tebu Besar Biasa</h2>
-        <p>Pilihan ukuran besar untuk menikmati sari tebu dengan porsi yang lebih banyak.</p>
-        <dl class="product-specs">
-          <div><dt>Kategori</dt><dd>Minuman sari tebu</dd></div>
-          <div><dt>Ukuran</dt><dd>Besar</dd></div>
-          <div><dt>Sajian</dt><dd>Biasa</dd></div>
-          <div><dt>Bahan utama</dt><dd>Sari tebu</dd></div>
-        </dl>
-        <strong class="detail-price">Rp10.000</strong>
-        <a href="katalog.php" class="btn btn-primary">Kembali ke Katalog</a>
+          <p>
+            <?= htmlspecialchars($produk['deskripsi'], ENT_QUOTES, 'UTF-8') ?>
+          </p>
+
+          <dl class="product-specs">
+            <div>
+              <dt>Kategori</dt>
+              <dd>Minuman sari tebu</dd>
+            </div>
+
+            <div>
+              <dt>Ukuran</dt>
+              <dd><?= htmlspecialchars(ucfirst($produk['kategori']), ENT_QUOTES, 'UTF-8') ?></dd>
+            </div>
+
+            <div>
+              <dt>Sajian</dt>
+              <dd><?= htmlspecialchars($sajian, ENT_QUOTES, 'UTF-8') ?></dd>
+            </div>
+
+            <div>
+              <dt>Bahan utama</dt>
+              <dd>Sari tebu</dd>
+            </div>
+          </dl>
+
+          <strong class="detail-price">
+            <?= htmlspecialchars(formatRupiah($produk['harga'])) ?>
+          </strong>
+
+          <a href="katalog.php" class="btn btn-primary">
+            Kembali ke Katalog
+          </a>
+        </div>
+      </article>
+
+    <?php else: ?>
+
+      <div class="no-product">
+        <h2>Produk Tidak Ditemukan</h2>
+        <p>Maaf, produk yang kamu cari tidak tersedia.</p>
+        <a href="katalog.php" class="btn btn-primary">
+          Kembali ke Katalog
+        </a>
       </div>
-    </article>
+
+    <?php endif; ?>
 
   </div>
 </section>
 
-<?php
-require_once 'includes/footer.php';
-?>
+<?php include 'includes/footer.php'; ?>

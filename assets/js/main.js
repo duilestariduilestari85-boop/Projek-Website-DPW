@@ -60,12 +60,13 @@ const katalogContainer = document.getElementById("katalog-container");
 const jumlahHasil = document.getElementById("jumlah-hasil");
 const noProduct = document.getElementById("noProduct");
 
+// Link detail produk diperbarui menggunakan ID database
 const linkDetailProduk = {
-    1: "detail-produk.php#kecil-dingin",
-    2: "detail-produk.php#kecil-biasa",
-    3: "detail-produk.php#sedang-dingin",
-    4: "detail-produk.php#sedang-biasa",
-    5: "detail-produk.php#besar-biasa"
+    1: "detail-produk.php?id=1",
+    2: "detail-produk.php?id=2",
+    3: "detail-produk.php?id=3",
+    4: "detail-produk.php?id=4",
+    5: "detail-produk.php?id=5"
 };
 
 const labelProduk = {
